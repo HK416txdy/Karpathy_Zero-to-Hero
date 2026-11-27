@@ -21,6 +21,10 @@ class Neuron:
         out = act.tanh()
         return out
 
+    def parameters(self):
+        """返回神经元的参数列表，包括权重和偏置。"""
+        return self.w + [self.b]
+
 
 class Layer:
     """全连接层：所有神经元接收同一组输入。"""
@@ -33,6 +37,13 @@ class Layer:
         """返回本层输出；只有一个神经元时返回单个 Value，否则返回列表。"""
         outs = [neuron(x) for neuron in self.neurons]
         return outs[0] if len(outs) == 1 else outs
+
+    def parameters(self):
+        """返回本层所有神经元的参数列表。"""
+        params = []
+        for neuron in self.neurons:
+            params.extend(neuron.parameters())
+        return params
 
 
 class MLP:
@@ -56,3 +67,10 @@ class MLP:
         for layer in self.layers:
             x = layer(x)
         return x
+
+    def parameters(self):
+        """返回网络所有层的参数列表。"""
+        params = []
+        for layer in self.layers:
+            params.extend(layer.parameters())
+        return params

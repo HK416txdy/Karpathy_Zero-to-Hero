@@ -33,6 +33,9 @@ class Value:
         out._backward = _backward
         return out
 
+    def __radd__(self, other):
+        return self + other
+
     def __sub__(self, other):
         return self + (-other)
 
@@ -57,14 +60,8 @@ class Value:
         def _backward():
             self.grad += (other * self.data**(other-1)) * out.grad
 
-            out._backward = _backward
+        out._backward = _backward
         return out
-
-
-
-
-
-
 
     def __rmul__(self, other):   #交换操作数以进行乘法
         return self * other
@@ -81,12 +78,6 @@ class Value:
 
         out._backward = _backward
         return out
-
-
-
-
-
-
 
     def tanh(self):#双曲正切函数
         x = self.data

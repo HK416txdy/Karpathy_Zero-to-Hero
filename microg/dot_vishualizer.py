@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 
 from graphviz import Digraph
@@ -45,8 +46,10 @@ def _build_dot(root):
     return dot
 
 
-def draw_dot(root, filename='computation_graph', directory=None, view=False):
-    """直接生成 SVG，默认保存到本模块旁的 Svg_out，返回文件路径。"""
+def draw_dot(root, filename=None, directory=None, view=False):
+    """直接生成 SVG，默认以分钟时间戳命名，保存到本模块旁的 Svg_out。返回文件路径。"""
+    if filename is None:
+        filename = datetime.now().strftime('%Y%m%d_%H%M')
     if directory is None:
         directory = Path(__file__).resolve().parent / 'Svg_out'
     dot = _build_dot(root)
